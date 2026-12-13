@@ -30,7 +30,7 @@ jobs:
           export CROSS_COMPILE=$PWD/tc/bin/aarch64-linux-android-
           mkdir -p out
           make -j$(nproc) O=out ARCH=arm64 j7veltesea_defconfig
-          make -j$(nproc) O=out ARCH=arm64
+          make -j$(nproc) O=out ARCH=arm64 HOSTCFLAGS="-O2 -fcommon"
 
       - name: report
         run: |
